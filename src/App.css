@@ -1,0 +1,211 @@
+:root{
+  /* Xtract Free Theme - Modern Professional Palette */
+  --xtract-deep: #0a0e27;        /* deep dark blue */
+  --xtract-surface: #1a1f3a;     /* dark blue surface */
+  --xtract-accent: #00d4ff;      /* vibrant cyan */
+  --xtract-accent-hover: #00b8e6; /* cyan hover */
+  --xtract-cream: #f5f7fa;       /* light cream */
+  --xtract-muted: #a0aec0;       /* muted blue-gray */
+  --xtract-success: #10b981;     /* success green */
+  --xtract-warning: #f59e0b;     /* warning amber */
+  --black: #000000;
+  --white: #ffffff;
+
+  /* Theme tokens */
+  --color-primary: var(--xtract-accent);
+  --color-primary-hover: var(--xtract-accent-hover);
+  --color-secondary: var(--xtract-cream);
+  --color-tertiary: var(--xtract-deep);
+  --color-text: var(--xtract-cream);
+  --color-muted: var(--xtract-muted);
+  --color-surface: var(--xtract-surface);
+  --color-surface-variant: #151b2e;
+
+  --gradient-app: linear-gradient(135deg, var(--xtract-deep) 0%, #1a1f3a 50%, var(--xtract-deep) 100%);
+}
+
+
+/* Optional manual toggle: add class "dark" to <body> to force dark theme */
+
+.App {
+  text-align: center;
+  background: var(--gradient-app);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: background 400ms ease, color 300ms ease;
+  color: var(--color-text);
+  background-size: 300% 300%;
+  animation: gradient-pan 18s ease infinite;
+}
+
+.app-surface {
+  background: var(--color-surface);
+  backdrop-filter: blur(6px);
+}
+
+.navbar.app-surface,
+.footer.app-surface {
+  background: var(--color-surface-variant) !important;
+}
+
+.app-footer-disclaimer {
+  font-size: 0.9rem;
+}
+
+.app-footer-disclaimer .text-muted { color: var(--white) !important; }
+
+/* Glass footer for cards */
+.card-footer-glass {
+  background: transparent !important;
+  border-top: 1px solid var(--border-muted) !important;
+}
+
+/* Responsive left sidebar layout */
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .app-sidebar-fixed {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+  }
+}
+
+.sidebar-toggle {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Reduce sidebar padding and improve links */
+.app-sidebar { padding: 0.75rem !important; }
+.app-sidebar .nav-link { color: var(--color-text); }
+.app-sidebar .nav-link:hover { background: rgba(0,212,255,0.12); }
+
+/* Bottom mobile nav */
+.bottom-nav {
+  background: var(--xtract-deep);
+  backdrop-filter: blur(6px);
+}
+.bottom-nav .nav-link { color: var(--color-text); padding: 0.75rem 1rem; }
+.bottom-nav .nav-link.active { color: var(--color-muted); }
+
+/* Dark glass cards for checkup */
+.card-glass {
+  background: var(--color-surface) !important;
+  border: 1px solid rgba(0,212,255,0.35) !important;
+  color: var(--color-text);
+}
+.card-glass .card-title, .card-glass .form-label { color: var(--color-text); }
+.card-glass .form-control { background: #151b2e; color: var(--color-text); border-color: rgba(0,212,255,0.35); }
+.card-glass .form-control::placeholder { color: var(--color-muted); opacity: 0.6; }
+.list-group .list-group-item { background: #151b2e; color: var(--color-text); border-color: rgba(0,212,255,0.35); }
+
+.App::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.03) 10%, rgba(0,0,0,0) 10%), linear-gradient(315deg, rgba(255,255,255,0.03) 10%, rgba(0,0,0,0) 10%);
+  background-size: 24px 24px;
+  top: 0;
+  left: 0;
+  transition: background-image 400ms ease;
+  pointer-events: none;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+  filter: none;
+  transition: filter 300ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: var(--text-color);
+  text-shadow: var(--text-shadow);
+  transition: color 300ms ease, text-shadow 300ms ease;
+}
+
+.App-link {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.App-link:hover {
+  color: var(--link-hover);
+  text-shadow: 0 0 10px var(--link-color);
+}
+.btn-outline-secondary{
+  background-color: var(--xtract-accent);
+  color: var(--xtract-deep);
+  margin: 5px;
+  border: 2px solid var(--xtract-accent);
+  box-shadow: 0 4px 12px rgba(0,212,255,0.3) !important;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-outline-secondary:hover{
+  background-color: var(--xtract-accent-hover);
+  border-color: var(--xtract-accent-hover);
+  box-shadow: 0 6px 16px rgba(0,212,255,0.4) !important;
+  transform: translateY(-2px);
+}
+@keyframes App-logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes stars { }
+.App::after{
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 120px;
+  height: 60px;
+  background-image: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: none;
+  animation: none;
+  pointer-events: none;
+}
+
+@keyframes ufo-float {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(-1deg); }
+  50% { transform: translateY(6px) translateX(-4px) rotate(2deg); }
+}
+.text-muted{
+  color: rgb(255, 255, 255) !important;
+}

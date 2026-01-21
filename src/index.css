@@ -1,0 +1,239 @@
+/* Modern premium base styles */
+body {
+  margin: 0;
+  font-family: 'Rajdhani', 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-app);
+  color: var(--color-text);
+  line-height: 1.6;
+  user-select: none;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Premium form styling */
+.form-container {
+  background: var(--color-tertiary);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  border: 2px solid rgba(0,212,255,0.3);
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+}
+
+button {
+  background: var(--color-primary);
+  color: var(--xtract-deep);
+  padding: 12px 24px;
+  border: 2px solid var(--color-primary);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,212,255,0.3);
+}
+button::after {
+  display: none;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 6px 16px rgba(0,212,255,0.4);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  background: rgba(0,212,255,0.2);
+  color: var(--color-primary) !important;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,212,255,0.3);
+}
+.card-body {
+  background: var(--color-tertiary);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 1.5rem;
+  margin: 1rem 1;
+}
+.card-footer {
+  background: var(--color-tertiary) !important;
+  border: 1px solid var(--white) !important;
+
+}
+.form-check-input:checked {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+.form-check-input {
+  background-color: var(--color-surface) !important;
+  border-color: rgba(0,212,255,0.5) !important;
+  cursor: pointer;
+}
+.form-check-input:hover {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1) !important;
+}
+.form-check-input:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.2) !important;
+}
+.list-group-item{
+   border-color: rgba(0,212,255,0.3) !important;
+   background: var(--color-surface) !important;
+   color: var(--color-text) !important;
+}
+.list-group-item:hover{
+   background: rgba(0,212,255,0.1) !important;
+   border-color: rgba(0,212,255,0.5) !important;
+}
+.list-group-item.active{
+   background: rgba(0,212,255,0.2) !important;
+   border-color: var(--color-primary) !important;
+   color: var(--color-text) !important;
+}
+.list-group-item:focus{
+   border-color: var(--color-primary) !important;
+   box-shadow: 0 0 0 3px rgba(0,212,255,0.1) !important;
+}
+input:focus{
+   border-color: var(--color-primary) !important;
+   box-shadow: 0 0 0 3px rgba(0,212,255,0.1) !important;
+}
+.alter-info{
+  color: var(--color-muted) !important;
+}
+
+/* Bootstrap button overrides for Xtract theme */
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--xtract-deep) !important;
+  box-shadow: 0 4px 12px rgba(0,212,255,0.3) !important;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  box-shadow: 0 6px 16px rgba(0,212,255,0.4) !important;
+  transform: translateY(-2px);
+}
+.btn-primary:focus {
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.3) !important;
+}
+
+.card {
+  background: var(--color-surface) !important;
+  border-color: rgba(0,212,255,0.3) !important;
+  color: var(--color-text) !important;
+}
+
+.card .card-title {
+  color: var(--color-text) !important;
+}
+
+.card .text-muted {
+  color: var(--color-muted) !important;
+}
+
+.form-control {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: rgba(0,212,255,0.3) !important;
+}
+
+.form-control:focus {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1) !important;
+}
+
+.form-label {
+  color: var(--color-text) !important;
+}
+
+.alert {
+  background: rgba(0,212,255,0.1) !important;
+  border-color: rgba(0,212,255,0.3) !important;
+  color: var(--color-text) !important;
+}
+
+.badge.bg-danger {
+  background-color: #ef4444 !important;
+}
+
+.badge.bg-success {
+  background-color: var(--xtract-success) !important;
+}
+
+.btn-outline-light {
+  background-color: transparent !important;
+  border-color: rgba(0,212,255,0.5) !important;
+  color: var(--color-text) !important;
+}
+.btn-outline-light:hover {
+  background-color: rgba(0,212,255,0.1) !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+.btn-outline-danger {
+  background-color: transparent !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+.btn-outline-danger:hover {
+  background-color: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: var(--white) !important;
+  box-shadow: 0 4px 12px rgba(239,68,68,0.3) !important;
+}
+
+.btn-link {
+  color: var(--color-primary) !important;
+  text-decoration: none !important;
+}
+.btn-link:hover {
+  color: var(--color-primary-hover) !important;
+  text-decoration: underline !important;
+}
+
+.navbar-brand {
+  color: var(--color-text) !important;
+}
+.navbar-brand:hover {
+  color: var(--color-primary) !important;
+}
+
+hr {
+  border-color: rgba(0,212,255,0.2) !important;
+}
