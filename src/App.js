@@ -1,11 +1,9 @@
 // src/App.js
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import HomePage from "./HomePage";
 import AppCheckup from "./AppCheckup";
-import ProfilePage from "./ProfilePage";
-import UserProfile from "./UserProfile";
 
 function Sidebar() {
   return (
@@ -32,21 +30,13 @@ function Sidebar() {
           <li className="nav-item">
             <Link className="nav-link d-flex align-items-center gap-2" to="/">
               <i className="bi bi-house-fill"></i>
+              <span className="d-none d-md-inline">Home</span>
             </Link>
           </li>
           <li className="nav-item">
             <Link className="nav-link d-flex align-items-center gap-2" to="/checkup">
               <i className="bi bi-activity"></i>
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link d-flex align-items-center gap-2" to="/auth">
-              <i className="bi bi-box-arrow-in-right"></i>
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link d-flex align-items-center gap-2" to="/profile">
-              <i className="bi bi-person-circle"></i>
+              <span className="d-none d-md-inline">Checkup</span>
             </Link>
           </li>
         </ul>
@@ -77,8 +67,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/checkup" element={<AppCheckup />} />
-              <Route path="/auth" element={<ProfilePage />} />
-              <Route path="/profile" element={<UserProfile />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
           <Footer />
@@ -87,8 +76,6 @@ function App() {
             <ul className="nav justify-content-around w-100">
               <li className="nav-item"><Link className="nav-link" to="/"><i className="bi bi-house-fill"></i></Link></li>
               <li className="nav-item"><Link className="nav-link" to="/checkup"><i className="bi bi-activity"></i></Link></li>
-              <li className="nav-item"><Link className="nav-link" to="/auth"><i className="bi bi-box-arrow-in-right"></i></Link></li>
-              <li className="nav-item"><Link className="nav-link" to="/profile"><i className="bi bi-person-circle"></i></Link></li>
             </ul>
           </nav>
         </div>

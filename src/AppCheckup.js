@@ -512,13 +512,19 @@ function App() {
                     Clear
                   </button>
                 </div>
+              {statusMsg && <p className="mt-3 text-muted small">{statusMsg}</p>}
               </form>
 
               {/* Result box */}
               {result && (
                 <div className="mt-4">
-                  <div className="alert alert ">
-                    <h5>Prediction: <span className="badge bg-{result.yesNo === 'YES' ? 'danger' : 'success'}">{result.yesNo}</span></h5>
+                  <div className="alert">
+                    <h5>
+                      Prediction:{" "}
+                      <span className={`badge ${result.yesNo === "YES" ? "bg-danger" : "bg-success"}`}>
+                        {result.yesNo}
+                      </span>
+                    </h5>
                     <p className="mb-1"><strong>Probability:</strong> {result.probability}%</p>
                     <p className="mb-0"><strong>Note:</strong> {result.explanation}</p>
                   </div>
